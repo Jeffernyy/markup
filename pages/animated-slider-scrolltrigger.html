@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="X-UA-Compatible" content="ie=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Animated Slider ScrollTrigger</title>
+  <link rel="stylesheet" href="../css/animated-slider-scrolltrigger.css" />
+</head>
+
+<body>
+
+  <!--
+    IMPORTANT: These are <div>s with role="region", NOT <section> elements.
+    The CSS uses `section { position: absolute; visibility: hidden }` to stack slides.
+    If these containers were <section>, they'd be hidden by that rule and break the layout.
+    role="region" + aria-label = semantically equivalent landmark for screen readers.
+  -->
+  <div id="slider-container" role="region" aria-label="Vertical Slider">
+    <section class="first">
+      <div class="outer"><div class="inner"><div class="bg">
+        <h2 class="section-heading">Scroll down</h2>
+      </div></div></div>
+    </section>
+    <section class="second">
+      <div class="outer"><div class="inner"><div class="bg">
+        <h2 class="section-heading">Animated with GSAP</h2>
+      </div></div></div>
+    </section>
+    <section class="third">
+      <div class="outer"><div class="inner"><div class="bg">
+        <h2 class="section-heading">GreenSock</h2>
+      </div></div></div>
+    </section>
+    <section class="fourth">
+      <div class="outer"><div class="inner"><div class="bg">
+        <h2 class="section-heading">Animation platform</h2>
+      </div></div></div>
+    </section>
+    <section class="fifth">
+      <div class="outer"><div class="inner"><div class="bg">
+        <h2 class="section-heading">Keep scrolling</h2>
+      </div></div></div>
+    </section>
+  </div><!-- end #slider-container -->
+
+  <!--
+    Same pattern as vertical slider — div + role="region" to avoid CSS section rule.
+  -->
+  <div id="h-slider-container" role="region" aria-label="Horizontal Slider">
+
+    <header>
+      <p>Horizontal Slides</p>
+      <div>
+        <a href="https://greensock.com/scrolltrigger/" target="_blank" rel="noopener noreferrer"
+          aria-label="Powered by GSAP — opens in new tab">Powered by GSAP</a>
+      </div>
+    </header>
+
+    <section class="h-first">
+      <div class="h-outer"><div class="h-inner"><div class="h-bg">
+        <h2 class="h-section-heading">Scroll Right</h2>
+      </div></div></div>
+    </section>
+    <section class="h-second">
+      <div class="h-outer"><div class="h-inner"><div class="h-bg">
+        <h2 class="h-section-heading">Horizontal GSAP</h2>
+      </div></div></div>
+    </section>
+    <section class="h-third">
+      <div class="h-outer"><div class="h-inner"><div class="h-bg">
+        <h2 class="h-section-heading">Smooth Wipe</h2>
+      </div></div></div>
+    </section>
+    <section class="h-fourth">
+      <div class="h-outer"><div class="h-inner"><div class="h-bg">
+        <h2 class="h-section-heading">ScrollTrigger</h2>
+      </div></div></div>
+    </section>
+    <section class="h-fifth">
+      <div class="h-outer"><div class="h-inner"><div class="h-bg">
+        <h2 class="h-section-heading">Keep Scrolling</h2>
+      </div></div></div>
+    </section>
+  </div><!-- end #h-slider-container -->
+
+  <script src="../vendor/gsap.min.js"></script>
+  <script src="../vendor/scrolltrigger.min.js"></script>
+  <script src="../vendor/splittext.min.js"></script>
+  <script src="../js/animated-slider-scrolltrigger.js"></script>
+</body>
+
+</html>

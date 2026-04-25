@@ -1,0 +1,436 @@
+/* ============================================================
+   Design Tokens
+   ============================================================ */
+:root {
+  --bg: #0e100f;
+  --white: #ffffff;
+  --white-60: rgba(255, 255, 255, 0.6);
+  --white-10: rgba(255, 255, 255, 0.08);
+  --accent: #ff8709;
+  --counter-color: #ffffff;
+
+  --radius-pill: 999px;
+  --radius-md: 12px;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* ============================================================
+   Reset
+   ============================================================ */
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--bg);
+  overflow: hidden;
+  /* locked until preloader exits */
+  font-family: 'Inter', sans-serif;
+  color: var(--white);
+  -webkit-font-smoothing: antialiased;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+ul {
+  list-style: none;
+}
+
+/* ============================================================
+   PRELOADER — SVG Morphing Overlay
+   Kini ang orange nga kurtina. Z-index: 100 kay dapat matabonan 
+   niya ang tibuok website (z-index: 10) pero dili niya tabunan 
+   ang preloader logo (z-index: 120).
+   ============================================================ */
+.shape-overlays {
+  width: 100%;
+  height: 100%;
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  will-change: transform;
+}
+
+/* ============================================================
+   PRELOADER — Logo (Flight source)
+   Naa siya sa sentro. Naa sa pinakataas nga Z-index (120) aron
+   inig lupad niya padulong navbar, nagbabaw gyud siya sa orange curtain!
+   ============================================================ */
+.preloader-logo-wrap {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  /* above SVG + counter */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  will-change: opacity;
+}
+
+.preloader-logo {
+  width: 72px;
+  height: auto;
+  filter: drop-shadow(0 0 24px rgba(255, 135, 9, 0.55));
+  will-change: transform, filter;
+}
+
+/* ============================================================
+   PRELOADER — Loading Circle
+   ============================================================ */
+.preloader-circle-wrap {
+  position: fixed;
+  inset: 0;
+  z-index: 110;
+  /* above SVG, below logo */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  will-change: opacity, transform;
+}
+
+.preloader-circle {
+  transform: rotate(-90deg);
+  width: 160px;
+  height: 160px;
+}
+
+.circle-bg {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.15);
+  stroke-width: 2px;
+}
+
+.circle-progress {
+  fill: none;
+  stroke: var(--white);
+  stroke-width: 2px;
+  stroke-linecap: round;
+  stroke-dasharray: 478;
+  /* 2 * PI * 76 radius = ~477.5 */
+  stroke-dashoffset: 478;
+  /* Starts empty */
+  will-change: stroke-dashoffset;
+}
+
+/* ============================================================
+   HERO — Wrapper
+   Hidden (opacity 0, invisible) until preloader exits
+   ============================================================ */
+.hero {
+  position: relative;
+  width: 100%;
+  min-height: 100svh;
+  display: grid;
+  grid-template-rows: auto 1fr;
+  overflow: hidden;
+
+  /* starts invisible — JS reveals after FLIP */
+  opacity: 0;
+  visibility: hidden;
+}
+
+/* ============================================================
+   HERO — Background Image
+   ============================================================ */
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.hero-bg__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 30%;
+  /* I-setup ang blur ug scale (Heavy Unveil) dinhi dapita sa JS */
+  transform-origin: center center;
+}
+
+/* dark gradient overlay on top of photo */
+.hero-bg::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom,
+      rgba(14, 16, 15, 0.55) 0%,
+      rgba(14, 16, 15, 0.2) 40%,
+      rgba(14, 16, 15, 0.75) 100%);
+}
+
+/* ============================================================
+   HERO — Navbar
+   ============================================================ */
+.hero-nav {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  padding: 1.5rem 3rem;
+}
+
+.hero-logo-link {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+/* FLIP destination: logo shrinks from center → top-left here */
+.hero-logo {
+  width: 100px;
+  height: auto;
+  flex-shrink: 0;
+  filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.4));
+  /* starts invisible; JS sets it visible after FLIP lands */
+  opacity: 0;
+}
+
+.hero-nav__links {
+  display: flex;
+  gap: 2rem;
+  margin-left: auto;
+  opacity: 0;
+  /* revealed by JS */
+}
+
+.hero-nav__links a {
+  font-size: 0.875rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--white-60);
+  transition: color 0.2s;
+}
+
+.hero-nav__links a:hover {
+  color: var(--white);
+}
+
+.hero-nav__cta {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  padding: 0.6em 1.4em;
+  border: 1px solid var(--white-60);
+  border-radius: var(--radius-pill);
+  color: var(--white);
+  backdrop-filter: blur(6px);
+  background: var(--white-10);
+  transition: background 0.25s, border-color 0.25s;
+  opacity: 0;
+  /* revealed by JS */
+}
+
+.hero-nav__cta:hover {
+  background: rgba(255, 255, 255, 0.15);
+  border-color: var(--white);
+}
+
+/* ============================================================
+   HERO — Content
+   ============================================================ */
+.hero-content {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 0 3rem 5rem;
+  gap: 1.25rem;
+  max-width: 860px;
+}
+
+.hero-eyebrow {
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+  opacity: 0;
+  /* revealed by JS */
+}
+
+.hero-headline {
+  font-size: clamp(2.8rem, 7vw, 6rem);
+  font-weight: 900;
+  line-height: 1.0;
+  letter-spacing: -0.03em;
+  opacity: 0;
+  /* revealed by JS */
+}
+
+.hero-headline em {
+  font-style: italic;
+  font-weight: 300;
+  /* gradient text */
+  background: linear-gradient(90deg, #ff8709, #f7bdf8);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.hero-sub {
+  font-size: clamp(0.95rem, 1.5vw, 1.15rem);
+  font-weight: 300;
+  line-height: 1.6;
+  color: var(--white-60);
+  max-width: 480px;
+  opacity: 0;
+  /* revealed by JS */
+}
+
+.hero-actions {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  opacity: 0;
+  /* revealed by JS */
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  padding: 0.85em 2em;
+  border-radius: var(--radius-pill);
+  transition: transform 0.2s var(--ease-out-expo), box-shadow 0.2s;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+}
+
+.btn--primary {
+  background: var(--accent);
+  color: var(--bg);
+  box-shadow: 0 4px 24px rgba(255, 135, 9, 0.35);
+}
+
+.btn--primary:hover {
+  box-shadow: 0 8px 32px rgba(255, 135, 9, 0.5);
+}
+
+.btn--ghost {
+  border: 1px solid var(--white-60);
+  color: var(--white);
+  backdrop-filter: blur(6px);
+  background: var(--white-10);
+}
+
+.btn--ghost:hover {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: var(--white);
+}
+
+/* ============================================================
+   HERO — Scroll indicator
+   ============================================================ */
+.hero-scroll {
+  position: absolute;
+  bottom: 2.5rem;
+  right: 3rem;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  opacity: 0;
+  /* revealed by JS */
+}
+
+.hero-scroll__line {
+  display: block;
+  width: 1px;
+  height: 48px;
+  background: linear-gradient(to bottom, var(--accent), transparent);
+  animation: scrollPulse 2s ease-in-out infinite;
+  transform-origin: top center;
+}
+
+@keyframes scrollPulse {
+
+  0%,
+  100% {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+
+  50% {
+    transform: scaleY(0.6);
+    opacity: 0.4;
+  }
+}
+
+.hero-scroll__label {
+  font-size: 0.6rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--white-60);
+  writing-mode: vertical-rl;
+}
+
+/* ============================================================
+   Accessibility: respect reduced-motion
+   ============================================================ */
+@media (prefers-reduced-motion: reduce) {
+
+  .preloader-logo,
+  .hero-scroll__line {
+    animation: none !important;
+  }
+
+  .shape-overlays,
+  .preloader-counter,
+  .preloader-logo-wrap {
+    will-change: auto;
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+/* ============================================================
+   Responsive
+   ============================================================ */
+@media (max-width: 640px) {
+  .hero-nav {
+    padding: 1.25rem 1.5rem;
+  }
+
+  .hero-nav__links,
+  .hero-nav__cta {
+    display: none;
+  }
+
+  .hero-content {
+    padding: 0 1.5rem 4rem;
+  }
+
+  .hero-scroll {
+    right: 1.5rem;
+  }
+}

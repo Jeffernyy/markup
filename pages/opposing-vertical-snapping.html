@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="X-UA-Compatible" content="ie=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Opposing Vertical Snapping</title>
+  <link rel="stylesheet" href="../css/opposing-vertical-snapping.css" />
+</head>
+
+<body>
+
+  <!--
+    <section> = semantic landmark para sa kini nga widget.
+    aria-labelledby points to the visually-hidden h2 inside.
+  -->
+  <section class="opposing-section" aria-labelledby="opposing-section-heading">
+
+    <!-- Section name for SEO and screen readers. -->
+    <h2 id="opposing-section-heading" class="visually-hidden">
+      Opposing Vertical Snapping
+    </h2>
+
+    <div class="scroll-panels" id="verticalContainer">
+
+      <!-- Left column: 5 text panels nga mag-scroll pababa -->
+      <div class="scroll-panels__column left-section">
+        <div class="block">
+          <h3>Panel 1</h3>
+        </div>
+        <div class="block">
+          <h3>Panel 2</h3>
+        </div>
+        <div class="block">
+          <h3>Panel 3</h3>
+        </div>
+        <div class="block">
+          <h3>Panel 4</h3>
+        </div>
+        <div class="block">
+          <h3>Panel 5</h3>
+        </div>
+      </div>
+
+      <!-- 
+        Right column: 5 image panels nga mag-scroll paibabaw.
+        IMPORTANT: Because this column is shifted heavily upwards on load, 
+        the LAST image (Panel 5) is the one actually visible initially (above the fold).
+        Therefore, image 5 must be eager loaded, while 1-4 are lazy.
+      -->
+      <div class="scroll-panels__column right-section">
+        <div class="block"><img src="../assets/images/optimized/site-landscape-1.jpg" loading="lazy" decoding="async"
+            alt="" /></div>
+        <div class="block"><img src="../assets/images/optimized/site-landscape-2.jpg" loading="lazy" decoding="async"
+            alt="" /></div>
+        <div class="block"><img src="../assets/images/optimized/site-landscape-3.jpg" loading="lazy" decoding="async"
+            alt="" /></div>
+        <div class="block"><img src="../assets/images/optimized/site-landscape-4.jpg" loading="lazy" decoding="async"
+            alt="" /></div>
+        <div class="block"><img src="../assets/images/optimized/site-landscape-5.jpg" loading="eager" decoding="sync"
+            fetchpriority="high" alt="" /></div>
+      </div>
+
+    </div>
+
+  </section>
+
+  <script src="../vendor/gsap.min.js"></script>
+  <script src="../vendor/scrolltrigger.min.js"></script>
+  <script src="../js/opposing-vertical-snapping.js"></script>
+</body>
+
+</html>

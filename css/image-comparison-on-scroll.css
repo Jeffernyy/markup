@@ -1,0 +1,122 @@
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* ─── Comparison Section ─────────────────────────────────────── */
+/* Root of the component — scoped visually-hidden, font & overflow */
+/* Gi-pin sa ScrollTrigger — fullscreen viewport-height container  */
+/* overflow: hidden = nagtago sa .afterImage nga naa pa sa tuo     */
+.comparisonSection .visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.comparisonSection {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+  font-family: "Inter", system-ui, sans-serif;
+}
+
+/* ─── Comparison Image (both .beforeImage and .afterImage) ──── */
+/* Nag-overlay sa usag usa pinaagi sa absolute positioning        */
+.comparisonImage {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+/* ─── Image Fill ─────────────────────────────────────────────── */
+.comparisonImage img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* GPU compositing hint — only the after image is animated (xPercent) */
+.afterImage img {
+  will-change: transform;
+}
+
+/* ─── Comparison Seam ────────────────────────────────────────── */
+/* Vertical divider at the left edge of the .afterImage reveal    */
+.comparison-seam {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 3px;
+  height: 100%;
+  background: rgba(255, 255, 255, 0.85);
+  z-index: 10;
+}
+
+/* Circular handle at the midpoint of the seam — visual affordance */
+.comparison-seam::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 40px;
+  height: 40px;
+  background: rgba(255, 255, 255, 0.9);
+  border-radius: 50%;
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+}
+
+/* ─── Comparison Labels (Before / After) ────────────────────── */
+.comparison-label {
+  position: absolute;
+  bottom: 2rem;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: #fff;
+  background: rgba(0, 0, 0, 0.35);
+  padding: 0.8rem 1rem;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  user-select: none;
+}
+
+/* "Before" label — right side of the before image */
+.before-label {
+  right: 2rem;
+}
+
+/* "After" label — left side of the after image */
+.after-label {
+  left: 2rem;
+}
+
+/* ─── Reduced Motion ──────────────────────────────────────────── */
+/* Show both images side-by-side (afterImage fully revealed) when  */
+/* user prefers reduced motion — JS skips the scroll animation.    */
+@media (prefers-reduced-motion: reduce) {
+  .afterImage {
+    transform: none !important;
+  }
+
+  .afterImage img {
+    transform: none !important;
+    will-change: auto;
+  }
+}

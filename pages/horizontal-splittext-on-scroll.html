@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- SEO: Descriptive title and meta description -->
+  <title>Horizontal SplitText on Scroll | GSAP Animation</title>
+  <meta name="description"
+    content="A high-performance, accessible GSAP animation featuring horizontal text reveals with nested scroll triggers.">
+  <link rel="stylesheet" href="../css/horizontal-splittext-on-scroll.css">
+</head>
+
+<body>
+  <!-- SEO/A11y: Semantic landmark -->
+  <main>
+    <!-- Accessibility: Aria labels for clearer landmark distinction -->
+    <section class="Horizontal" aria-label="Animated horizontal text section">
+      <div class="container">
+
+        <!-- Accessibility: Screen reader clear text mapping -->
+        <h3 class="sr-only">The containerAnimation property allows us to create ScrollTriggered animations within a
+          container that's animated horizontally. It's like having nested ScrollTriggers!</h3>
+
+        <!-- Accessibility/Visual: Hidden from screen reader, animated with SplitText -->
+        <h3 class="Horizontal__text heading-xl" aria-hidden="true">
+          The containerAnimation property allows us to create ScrollTriggered animations within a container that's
+          animated
+          horizontally. It's like having nested ScrollTriggers!
+        </h3>
+
+      </div>
+    </section>
+  </main>
+
+  <!-- Best Practices: Scripts loaded at the end of the body -->
+  <script src="../vendor/gsap.min.js"></script>
+  <script src="../vendor/scrolltrigger.min.js"></script>
+  <script src="../vendor/splittext.min.js"></script>
+  <script src="../js/horizontal-splittext-on-scroll.js"></script>
+</body>
+
+</html>

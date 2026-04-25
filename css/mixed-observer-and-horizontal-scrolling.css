@@ -1,0 +1,265 @@
+/* ─── CSS Variables ──────────────────────────────────────────── */
+:root {
+  --dark: #0d0d0d;
+  /* itom nga background sa description section */
+  --text-dim: rgba(255, 255, 255, 0.55);
+  /* dimmed white para sa subtitles/labels */
+}
+
+/* ─── Global Reset ───────────────────────────────────────────── */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* ─── Accessibility Utility ──────────────────────────────────── */
+/* Gitago sa mata pero mabasa sa screen readers ug search crawlers */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ─── Main Landmark ───────────────────────────────────────────── */
+/* display: contents = layout-transparent — ang <main> naay semantic value */
+/* pero ang iya mga children mag-behave nga daw direkta sila sa <body>. */
+/* Gikinahanglan para dili ma-break ang body-level height/scroll calculations. */
+main {
+  display: contents;
+}
+
+/* ─── Base: HTML & Body ──────────────────────────────────────── */
+/* height: 100vh = gikinahanglan para magtrabaho ang ScrollTrigger pin calculations */
+/* Sa kini nga setup, ang <html> element mao ang scroll container (dili ang body) */
+/* IMPORTANTE: background-color kinahanglan i-set SA DUHA — html ug body */
+/* Kung wala ni, ang browser mag-show og WHITE FLASH habang nag-fast-scroll ang user */
+/* tali sa mga pinned sections (ang html background ang nakikita sa gaps) */
+html {
+  background-color: #0d0d0d;
+  /* i-match sa dark theme — para walay white flash sa html layer */
+}
+
+body {
+  /* overscroll-behavior: none; */
+  /* ← i-uncomment para mawala ang pull-to-refresh sa mobile */
+  background-color: #0d0d0d;
+  /* i-match sa dark theme — para walay white flash sa body layer */
+  height: 100vh;
+  overflow-x: hidden;
+  font-family: "Inter", system-ui, sans-serif;
+}
+
+/* ─── Code Inline Tags ───────────────────────────────────────── */
+/* Para sa <code> tags sa sulod sa panel content */
+code {
+  font-family: "Fira Code", "Courier New", monospace;
+  font-size: 0.85em;
+  opacity: 0.8;
+}
+
+/* ─── Description / Intro Section ───────────────────────────── */
+/* Fullscreen intro panel sa taas sa page */
+/* AYAW i-add og overflow:hidden — dili ni gi-animated sa JS mao fine ang natural flow */
+.description {
+  width: 100%;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--dark);
+  color: #fff;
+}
+
+/* Inner content wrapper — max-width para sa comfortable reading */
+.description__inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 2rem;
+  gap: 1.1rem;
+  max-width: 700px;
+}
+
+/* Eyebrow label sa taas sa title */
+.description__label {
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+}
+
+/* Main page heading */
+.description h1 {
+  font-size: clamp(2.2rem, 6vw, 5rem);
+  font-weight: 700;
+  line-height: 1.0;
+  letter-spacing: -0.02em;
+  color: #fff;
+}
+
+/* Descriptive paragraph sa ilawom sa heading */
+.description__sub {
+  font-size: 0.95rem;
+  line-height: 1.7;
+  color: var(--text-dim);
+  max-width: 50ch;
+}
+
+/* ─── Scroll Down Indicator ──────────────────────────────────── */
+/* Decorative animated arrow — aria-hidden="true" sa HTML */
+.scroll-down {
+  margin-top: 1.5rem;
+}
+
+.arrow {
+  width: 18px;
+  height: 18px;
+  border-right: 2px solid rgba(255, 255, 255, 0.4);
+  border-bottom: 2px solid rgba(255, 255, 255, 0.4);
+  transform: rotate(45deg);
+  animation: arrow-bounce 1.4s ease-in-out infinite;
+}
+
+@keyframes arrow-bounce {
+
+  0%,
+  100% {
+    transform: rotate(45deg) translateY(0);
+    opacity: 0.4;
+  }
+
+  50% {
+    transform: rotate(45deg) translateY(5px);
+    opacity: 0.9;
+  }
+}
+
+/* ─── Swipe Section ──────────────────────────────────────────── */
+/* Gi-pin sa ScrollTrigger — naghupot sa mga absolutong positioned panels */
+/* overflow: hidden = nagtago sa panels nga nag-slide pa sa gawas sa bounds */
+.swipe-section {
+  position: relative;
+  height: 100vh;
+  width: 100%;
+  overflow: hidden;
+  /* overscroll-behavior: none; */
+  /* ← i-uncomment kung naay bounce issues sa mobile */
+}
+
+/* ─── Swipe Panels (individual) ──────────────────────────────── */
+/* position: absolute = nag-stack ang tanan nga panels sa sulod sa .swipe-section */
+/* width/height 100% = magfill ang tibuok swipe section */
+/* top/left: 0 = magsugod sa upper-left corner sa container */
+/* z-index gi-set sa JS: swipePanels.length - i (Panel 1 = highest z, last = lowest) */
+/* Pag-swipe pababa: ang current panel mag-animate yPercent: -100 (slide paibabaw) */
+.swipe-section .panel {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* ─── Horizontal Container ───────────────────────────────────── */
+/* width: 400% = 4 × viewport width (usa ka viewport per panel) */
+/* display: flex + flex-wrap: nowrap = single horizontal row sa tanan nga panels */
+/* Ang GSAP mag-animate og xPercent sa tanan nga .horizontal .panel padulong sa wala */
+.container {
+  /* overscroll-behavior: none; */
+  /* ← i-uncomment kung naay horizontal bounce issues */
+  width: 400%;
+  height: 100%;
+  display: flex;
+  flex-wrap: nowrap;
+}
+
+/* ─── Horizontal Panels (individual) ────────────────────────── */
+/* width: 100vw = each panel fills exactly one viewport width */
+/* height: 100vh = fullscreen height para sa immersive gallery feel */
+/* Kini gikinahanglan para ma-correct ang xPercent animation sa JS */
+.horizontal.container .panel {
+  width: 100vw;
+  height: 100vh;
+}
+
+/* ─── Panel Content Wrapper ──────────────────────────────────── */
+/* Centered inner wrapper para sa text content sa matag panel */
+.panel__content {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 3rem 2rem;
+  gap: 1rem;
+  color: #fff;
+}
+
+/* Eyebrow label sa matag panel (e.g., "01 — Observer") */
+.panel__label {
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+/* Main title sa matag panel */
+.panel__title {
+  font-size: clamp(2rem, 6vw, 5rem);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  color: #fff;
+}
+
+/* Descriptive body text sa matag panel */
+.panel__body {
+  font-size: clamp(0.85rem, 1.5vw, 1.05rem);
+  line-height: 1.7;
+  color: rgba(255, 255, 255, 0.6);
+  max-width: 40ch;
+}
+
+/* ─── Panel Color Themes ──────────────────────────────────────── */
+/* Gigamit sa swipe section ug sa horizontal section sabay */
+/* Matag color class kay dunay distinctly different hue para klaro ang panel transitions */
+.panel.red {
+  background-color: #8b1a1a;
+}
+
+/* deep crimson   */
+.panel.purple {
+  background-color: #3d1c6e;
+}
+
+/* deep violet    */
+.panel.blue {
+  background-color: #0c2340;
+}
+
+/* dark navy      */
+.panel.orange {
+  background-color: #7a2e00;
+}
+
+/* dark amber     */
+.panel.green {
+  background-color: #0d3b22;
+}
+
+/* forest green   */

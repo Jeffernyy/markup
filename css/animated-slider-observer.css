@@ -1,0 +1,262 @@
+/* ─── CSS Variables ──────────────────────────────────────────── */
+/* Shared gradient overlay para sa tanan nga slide background images */
+:root {
+  --bg-gradient: linear-gradient(180deg,
+      rgba(0, 0, 0, 0.55) 0%,
+      rgba(0, 0, 0, 0.1) 100%);
+}
+
+/* ─── Global Reset ───────────────────────────────────────────── */
+/* Tanggalon ang default spacing ug i-standardize ang box model */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  user-select: none;
+  /* dili ma-highlight ang text sa slider */
+  margin: 0;
+  padding: 0;
+}
+
+/* ─── Accessibility Utility ──────────────────────────────────── */
+/* Gitago sa mata pero mabasa sa screen readers ug search crawlers */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ─── Body ───────────────────────────────────────────────────── */
+body {
+  color: white;
+  text-transform: uppercase;
+  background-color: #111;
+  font-family: "Inter", system-ui, sans-serif;
+  overflow-x: hidden;
+}
+
+/* ─── Links ──────────────────────────────────────────────────── */
+a {
+  color: rgba(255, 255, 255, 0.7);
+  text-decoration: none;
+  transition: color 0.3s;
+}
+
+a:hover {
+  color: white;
+}
+
+/* ═══════════════════════════════════════════════
+   VERTICAL SLIDER
+═══════════════════════════════════════════════ */
+
+/* ─── Slider container ───────────────────────────────────────── */
+/* Ang palibot sa vertical slider — overflow:hidden para dili makita ang off-screen slides */
+#slider-container {
+  position: relative;
+  height: 100vh;
+  overflow: hidden;
+  width: 100%;
+}
+
+/* ─── Sections ───────────────────────────────────────────────── */
+/* Matag slide kay naka-stack sa usag usa (position: absolute) */
+/* GSAP ang mag-control sa visibility pinaagi sa autoAlpha */
+section {
+  height: 100%;
+  width: 100%;
+  top: 0;
+  position: absolute;
+  visibility: hidden;
+  /* gitago sa default; GSAP ang mag-show */
+}
+
+/* ─── Outer / Inner wrappers ─────────────────────────────────── */
+/* Gikinahanglan para sa clip-based wipe effect */
+/* Ang outer mag-wipe IN gikan sa ubos, ang inner mag-counter-translate para dili mag-shift ang content */
+section .outer,
+section .inner {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+/* ─── Background image layer ─────────────────────────────────── */
+/* 110% height para naa'y extra space para sa parallax effect (walay kita nga gaps) */
+section .bg {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: absolute;
+  height: 110%;
+  width: 100%;
+  top: -5%;
+  background-size: cover;
+  background-position: center;
+  will-change: transform;
+  /* GPU hint para sa smooth parallax animation */
+}
+
+/* ─── Slide headings ─────────────────────────────────────────── */
+/* Gi-split sa GSAP SplitText para sa per-character animations */
+h2.section-heading {
+  position: relative;
+  z-index: 10;
+  font-size: clamp(1.2rem, 6vw, 8rem);
+  /* responsive font size */
+  font-weight: 700;
+  /* line-height: 1.15; */
+  text-align: center;
+  width: 90vw;
+  max-width: 1100px;
+  text-transform: none;
+  color: #fff;
+  text-shadow: 0 4px 30px rgba(0, 0, 0, 0.5);
+  letter-spacing: -0.01em;
+  will-change: transform, opacity;
+}
+
+/* Ang matag char/word span nga gi-create sa SplitText */
+h2.section-heading * {
+  will-change: transform, opacity;
+  display: inline-block;
+  /* gikinahanglan para matrabaho ang transform sa individual chars */
+}
+
+/* ─── Clip container (para sa line-based animations) ─────────── */
+.clip-text {
+  overflow: hidden;
+  /* nagtago sa chars nga naa pa sa gawas sa visible area */
+}
+
+/* ─── Vertical slide background images ───────────────────────── */
+/* Matag slide kay naay kaugalingong background image */
+.first .bg {
+  background-image: var(--bg-gradient),
+    url("../assets/images/optimized/site-landscape-1.jpg");
+}
+
+.second .bg {
+  background-image: var(--bg-gradient),
+    url("../assets/images/optimized/site-landscape-2.jpg");
+}
+
+.third .bg {
+  background-image: var(--bg-gradient),
+    url("../assets/images/optimized/site-landscape-3.jpg");
+}
+
+.fourth .bg {
+  background-image: var(--bg-gradient),
+    url("../assets/images/optimized/site-landscape-4.jpg");
+}
+
+.fifth .bg {
+  background-image: var(--bg-gradient),
+    url("../assets/images/optimized/site-landscape-5.jpg");
+  background-position: center 45%;
+  /* special position para sa kining specific nga image */
+}
+
+/* ═══════════════════════════════════════════════
+   HORIZONTAL SLIDER
+═══════════════════════════════════════════════ */
+
+/* ─── Horizontal Slider Container ────────────────────────────── */
+/* Susama sa vertical slider pero ang wipe kay X-axis */
+#h-slider-container {
+  position: relative;
+  height: 100vh;
+  overflow: hidden;
+  width: 100%;
+}
+
+/* ─── H-Slide Sections ───────────────────────────────────────── */
+/* Naka-stack sa usag usa, ang GSAP ang nag-control sa transitions */
+#h-slider-container .h-slide {
+  height: 100%;
+  width: 100%;
+  top: 0;
+  left: 0;
+  position: absolute;
+  visibility: hidden;
+}
+
+/* ─── H-Outer / H-Inner wrappers ─────────────────────────────── */
+#h-slider-container .h-outer,
+#h-slider-container .h-inner {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+/* ─── H-Background image layer ───────────────────────────────── */
+/* 110% width para naa'y extra space para sa horizontal parallax (walay gaps sa kilid) */
+#h-slider-container .h-bg {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: absolute;
+  height: 100%;
+  width: 110%;
+  left: -5%;
+  top: 0;
+  background-size: cover;
+  background-position: center;
+  will-change: transform;
+}
+
+/* ─── H-Slide Headings ───────────────────────────────────────── */
+#h-slider-container h2.h-section-heading {
+  position: relative;
+  z-index: 10;
+  font-size: clamp(1.2rem, 6vw, 8rem);
+  font-weight: 700;
+  /* line-height: 1.15; */
+  text-align: center;
+  width: 90vw;
+  max-width: 1100px;
+  text-transform: none;
+  color: #fff;
+  text-shadow: 0 4px 30px rgba(0, 0, 0, 0.5);
+  letter-spacing: -0.01em;
+  will-change: transform, opacity;
+}
+
+#h-slider-container h2.h-section-heading * {
+  will-change: transform, opacity;
+  display: inline-block;
+}
+
+/* ─── H-Slide Background Images ──────────────────────────────── */
+#h-slider-container .h-first .h-bg {
+  background-image: var(--bg-gradient),
+    url("../assets/images/optimized/site-landscape-1.jpg");
+}
+
+#h-slider-container .h-second .h-bg {
+  background-image: var(--bg-gradient),
+    url("../assets/images/optimized/site-landscape-2.jpg");
+}
+
+#h-slider-container .h-third .h-bg {
+  background-image: var(--bg-gradient),
+    url("../assets/images/optimized/site-landscape-3.jpg");
+}
+
+#h-slider-container .h-fourth .h-bg {
+  background-image: var(--bg-gradient),
+    url("../assets/images/optimized/site-landscape-4.jpg");
+}
+
+#h-slider-container .h-fifth .h-bg {
+  background-image: var(--bg-gradient),
+    url("../assets/images/optimized/site-landscape-5.jpg");
+  background-position: center 45%;
+}

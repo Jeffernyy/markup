@@ -1,0 +1,273 @@
+/* ─── CSS Variables ───────────────────────────────────────────── */
+/* Scoped to both slider containers — not :root */
+#slider-container,
+#h-slider-container {
+  --bg-gradient: linear-gradient(180deg,
+      rgba(0, 0, 0, 0.55) 0%,
+      rgba(0, 0, 0, 0.1) 100%);
+  color: white;
+  font-family: "Inter", system-ui, sans-serif;
+  background-color: #111;
+}
+
+/* ─── Links (scoped to h-slider header) ──────────────────────── */
+/* Global a{} would bleed into every link on the page */
+#h-slider-container a {
+  color: rgba(255, 255, 255, 0.7);
+  text-decoration: none;
+  transition: color 0.3s;
+}
+
+#h-slider-container a:hover {
+  color: white;
+}
+
+/* ═══════════════════════════════════════════════
+   VERTICAL SLIDER
+═══════════════════════════════════════════════ */
+
+/* ─── Slider Container ───────────────────────────────────────── */
+/* Gi-pin sa ScrollTrigger; overflow:hidden para dili makita ang off-screen slides */
+#slider-container {
+  position: relative;
+  height: 100vh;
+  overflow: hidden;
+  width: 100%;
+}
+
+/* ─── Sections ───────────────────────────────────────────────── */
+/*
+  CRITICAL: Scoped to #slider-container section — NOT a bare `section` rule.
+  A bare `section { position: absolute; visibility: hidden }` would hide
+  every <section> on the page. Scoped here = safe in any page context.
+  GSAP controls visibility via autoAlpha — do not change visibility here.
+*/
+#slider-container section {
+  height: 100%;
+  width: 100%;
+  top: 0;
+  position: absolute;
+  visibility: hidden;
+  /* user-select: none scoped to slides only — not the entire page */
+  user-select: none;
+}
+
+/* ─── Outer / Inner wrappers ─────────────────────────────────── */
+/* Gikinahanglan para sa clip-based wipe effect */
+#slider-container .outer,
+#slider-container .inner {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+/* ─── Background Image Layer ─────────────────────────────────── */
+/* 110% height + top: -5% = extra room para sa parallax (walay kita nga gaps) */
+#slider-container .bg {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: absolute;
+  height: 110%;
+  width: 100%;
+  top: -5%;
+  background-size: cover;
+  background-position: center;
+  will-change: transform;
+}
+
+/* ─── Slide Headings ─────────────────────────────────────────── */
+/* Gi-split sa SplitText para sa per-character animations */
+h2.section-heading {
+  position: relative;
+  z-index: 10;
+  font-size: clamp(1.2rem, 6vw, 8rem);
+  font-weight: 700;
+  text-align: center;
+  width: 90vw;
+  max-width: 1100px;
+  text-transform: none;
+  color: #fff;
+  text-shadow: 0 4px 30px rgba(0, 0, 0, 0.5);
+  letter-spacing: -0.01em;
+  will-change: transform, opacity;
+}
+
+/* Ang matag char/word span nga gi-create sa SplitText */
+h2.section-heading * {
+  will-change: transform, opacity;
+  display: inline-block;
+}
+
+/* ─── Clip Container ─────────────────────────────────────────── */
+/* Scoped — prevents collision with .clip-text on other page elements */
+#slider-container .clip-text,
+#h-slider-container .clip-text {
+  overflow: hidden;
+}
+
+/* ─── Vertical Slide Backgrounds ─────────────────────────────── */
+.first .bg {
+  background-image: var(--bg-gradient),
+    url("../assets/images/optimized/site-landscape-1.jpg");
+}
+
+.second .bg {
+  background-image: var(--bg-gradient),
+    url("../assets/images/optimized/site-landscape-2.jpg");
+}
+
+.third .bg {
+  background-image: var(--bg-gradient),
+    url("../assets/images/optimized/site-landscape-3.jpg");
+}
+
+.fourth .bg {
+  background-image: var(--bg-gradient),
+    url("../assets/images/optimized/site-landscape-4.jpg");
+}
+
+.fifth .bg {
+  background-image: var(--bg-gradient),
+    url("../assets/images/optimized/site-landscape-5.jpg");
+  background-position: center 45%;
+}
+
+/* ═══════════════════════════════════════════════
+   HORIZONTAL SLIDER
+═══════════════════════════════════════════════ */
+
+/* ─── H-Slider Container ─────────────────────────────────────── */
+#h-slider-container {
+  position: relative;
+  height: 100vh;
+  width: 100%;
+  overflow: hidden;
+}
+
+/* ─── H-Slider Header Label ──────────────────────────────────── */
+/* Visible label floated above the slides */
+#h-slider-container header {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.25rem 2rem;
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+/* ─── H-Sections ─────────────────────────────────────────────── */
+/*
+  Same reason as vertical — scoped to #h-slider-container section.
+  A bare `section` rule would break every <section> on the page.
+*/
+#h-slider-container section {
+  height: 100%;
+  width: 100%;
+  top: 0;
+  left: 0;
+  position: absolute;
+  visibility: hidden;
+  user-select: none;
+}
+
+/* ─── H-Outer / H-Inner Wrappers ─────────────────────────────── */
+#h-slider-container .h-outer,
+#h-slider-container .h-inner {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+/* ─── H-Background Image Layer ───────────────────────────────── */
+/* 110% width + left: -5% = extra room para sa horizontal parallax */
+#h-slider-container .h-bg {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: absolute;
+  height: 100%;
+  width: 110%;
+  top: 0;
+  left: -5%;
+  background-size: cover;
+  background-position: center;
+  will-change: transform;
+}
+
+/* ─── H-Slide Headings ───────────────────────────────────────── */
+h2.h-section-heading {
+  position: relative;
+  z-index: 10;
+  font-size: clamp(1.2rem, 6vw, 8rem);
+  font-weight: 700;
+  text-align: center;
+  width: 90vw;
+  max-width: 1100px;
+  text-transform: none;
+  color: #fff;
+  text-shadow: 0 4px 30px rgba(0, 0, 0, 0.5);
+  letter-spacing: -0.01em;
+  will-change: transform, opacity;
+}
+
+h2.h-section-heading * {
+  will-change: transform, opacity;
+  display: inline-block;
+}
+
+/* ─── H-Slide Backgrounds ────────────────────────────────────── */
+#h-slider-container .h-first .h-bg {
+  background-image: var(--bg-gradient),
+    url("../assets/images/optimized/site-landscape-1.jpg");
+}
+
+#h-slider-container .h-second .h-bg {
+  background-image: var(--bg-gradient),
+    url("../assets/images/optimized/site-landscape-2.jpg");
+  background-position: center 45%;
+}
+
+#h-slider-container .h-third .h-bg {
+  background-image: var(--bg-gradient),
+    url("../assets/images/optimized/site-landscape-3.jpg");
+}
+
+#h-slider-container .h-fourth .h-bg {
+  background-image: var(--bg-gradient),
+    url("../assets/images/optimized/site-landscape-4.jpg");
+}
+
+#h-slider-container .h-fifth .h-bg {
+  background-image: var(--bg-gradient),
+    url("../assets/images/optimized/site-landscape-5.jpg");
+}
+
+/* ─── Reduced Motion ──────────────────────────────────────────── */
+/* JS skips GSAP setup when reduced motion is on.
+   Show only the first slide of each slider — static, no overlapping. */
+@media (prefers-reduced-motion: reduce) {
+  #slider-container section:first-of-type,
+  #h-slider-container section:first-of-type {
+    visibility: visible;
+  }
+
+  h2.section-heading,
+  h2.h-section-heading,
+  h2.section-heading *,
+  h2.h-section-heading * {
+    will-change: auto;
+  }
+
+  #slider-container .bg,
+  #h-slider-container .h-bg {
+    will-change: auto;
+  }
+}

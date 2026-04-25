@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="X-UA-Compatible" content="ie=edge" />
+  <meta http-equiv="Content-Type" content="text/html;charset=UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Horizontal Scrolling Gallery</title>
+  <meta name="description"
+    content="A GSAP ScrollSmoother and ScrollTrigger-powered horizontal scrolling gallery — vertical scrolling is converted to horizontal movement across a portfolio of images, with smooth inertia-based scrolling." />
+  <link rel="stylesheet" href="../css/horizontal-scrolling-gallery.css" />
+</head>
+
+<body>
+
+  <!--
+    ScrollSmoother gikinahanglan ang #smooth-wrapper + #smooth-content structure.
+    #smooth-wrapper = ang visible viewport container (position: fixed sa CSS).
+    #smooth-content = ang actual scrollable content nga gi-transform sa ScrollSmoother.
+    AYAW usbon ang IDs — required sa GSAP ScrollSmoother plugin.
+  -->
+  <div id="smooth-wrapper">
+    <div id="smooth-content">
+      <main>
+
+        <!--
+          Visually hidden h1 = page-level title para sa SEO.
+          Sa Elementor context, ang page na ang nag-provide sa h1 —
+          kini nga widget mag-sugod sa h2 level lang.
+        -->
+        <h1 class="visually-hidden">Horizontal Scrolling Gallery</h1>
+
+        <!-- ─── Intro Section ─────────────────────────────────────────── -->
+        <!--
+          aria-labelledby = nag-associate sa section sa iya h2 heading.
+          Screen reader mag-announce: "Section: A showcase of creative projects"
+          Ang h2 naay id para ma-link ngadto dinhi.
+        -->
+        <section id="intro" class="panel-section" aria-labelledby="intro-heading">
+          <div class="panel-section__inner">
+            <!-- Eyebrow label: uppercase descriptor sa section — dili heading -->
+            <p class="panel-section__label">Selected Work</p>
+            <!--
+              h2 = section-level heading (ang visible primary heading sa intro).
+              id gikinahanglan para sa aria-labelledby sa <section> sa taas.
+            -->
+            <h2 id="intro-heading" class="panel-section__title">A showcase of<br />creative projects</h2>
+            <!--
+              Scroll hint: decorative visual indicator lang.
+              aria-hidden="true" = i-skip sa screen readers (dili informational).
+            -->
+            <div class="scroll-hint" aria-hidden="true">
+              <span class="scroll-hint__text">Scroll to explore</span>
+              <div class="scroll-hint__line"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ─── Portfolio Section ──────────────────────────────────────── -->
+        <!--
+          Gi-pin sa ScrollTrigger habang nag-playing ang horizontal scroll.
+          aria-labelledby = nag-associate sa section sa iya visually-hidden h2.
+          Screen reader mag-know: "Section: Portfolio Gallery"
+          Ang h2 visually-hidden kay walay visible section title dinhi —
+          ang gallery mismo ang nag-communicate sa content.
+        -->
+        <section id="portfolio" aria-labelledby="portfolio-heading">
+
+          <!--
+            Visually-hidden h2 = section name para sa SEO ug screen readers.
+            h2 text = indexable sa search crawlers (mas SEO-friendly kaysa aria-label).
+            Dili visible pero valid HTML landmark heading.
+          -->
+          <h2 id="portfolio-heading" class="visually-hidden">Portfolio Gallery</h2>
+
+          <div class="container-fluid">
+
+            <!--
+              .horiz-gallery-wrapper = ang ScrollTrigger trigger + pin target.
+              AYAW usbon ang class — gi-target sa JS pinaagi sa ".horiz-gallery-wrapper" selector.
+            -->
+            <div class="horiz-gallery-wrapper">
+
+              <!--
+                .horiz-gallery-strip = ang GSAP-animated element.
+                Mag-move padulong sa wala (negative x) habang nag-scroll ang user.
+                AYAW usbon ang class — gi-target sa JS pinaagi sa ".horiz-gallery-strip" selector.
+              -->
+              <div class="horiz-gallery-strip">
+
+                <!--
+                  Matag .project-wrap = usa ka gallery image cell.
+                  alt="" = decorative gallery images para sa kini nga demo —
+                  ang visual aesthetic ra ang purpose, walay content information.
+                  Sa Elementor widget: ang alt text kay gikan sa WordPress image metadata.
+                -->
+                <div class="project-wrap">
+                  <img src="../assets/images/optimized/site-landscape-1.jpg" loading="lazy" alt="" />
+                </div>
+                <div class="project-wrap">
+                  <img src="../assets/images/compressed/3D-Product-Animation-Keyboard-PCBG.jpg" loading="lazy" alt="" />
+                </div>
+                <div class="project-wrap">
+                  <img src="../assets/images/optimized/site-landscape-2.jpg" loading="lazy" alt="" />
+                </div>
+                <div class="project-wrap">
+                  <img src="../assets/images/compressed/BlueStork-Mouse-Launch-Visual-Product-Rendering.jpg"
+                    loading="lazy" alt="" />
+                </div>
+                <div class="project-wrap">
+                  <img src="../assets/images/optimized/site-landscape-3.jpg" loading="lazy" alt="" />
+                </div>
+                <div class="project-wrap">
+                  <img src="../assets/images/compressed/Sony-Earbuds-Animation.jpg" loading="lazy" alt="" />
+                </div>
+                <div class="project-wrap">
+                  <img src="../assets/images/optimized/site-landscape-4.jpg" loading="lazy" alt="" />
+                </div>
+                <div class="project-wrap">
+                  <img src="../assets/images/compressed/Visual-Content-Partnership-3D-Product-Visual-AXS.jpg"
+                    loading="lazy" alt="" />
+                </div>
+
+              </div>
+            </div>
+
+          </div>
+        </section>
+
+        <!-- ─── Outro Section ─────────────────────────────────────────── -->
+        <!--
+          Normal section sa ubos sa gallery — ScrollSmoother mag-apply smooth scroll pud ni.
+          aria-labelledby = nag-associate sa section sa iya h2 heading.
+          Screen reader mag-announce: "Section: That's a wrap."
+        -->
+        <section id="outro" class="panel-section" aria-labelledby="outro-heading">
+          <div class="panel-section__inner">
+            <p class="panel-section__label">End of Gallery</p>
+            <h2 id="outro-heading" class="panel-section__title">That&apos;s a wrap.</h2>
+            <p class="panel-section__sub">Thanks for scrolling through.</p>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <script src="../vendor/gsap.min.js"></script>
+  <script src="../vendor/scrolltrigger.min.js"></script>
+  <script src="../vendor/scrollsmoother.min.js"></script>
+  <script src="../js/horizontal-scrolling-gallery.js"></script>
+</body>
+
+</html>

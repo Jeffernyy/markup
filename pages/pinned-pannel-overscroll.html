@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="X-UA-Compatible" content="ie=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pinned Panel Overscroll</title>
+  <link rel="stylesheet" href="../css/pinned-pannel-overscroll.css" />
+</head>
+
+<body>
+
+  <div class="slides-wrapper" aria-label="Pinned Panel Overscroll">
+
+    <section class="section section-1" aria-labelledby="heading-section-1">
+      <div class="section-content">
+        <div class="section-inner">
+          <h2 id="heading-section-1">Pinned Panel</h2>
+          <img class="image" src="../assets/images/compressed/3D-Product-Animation-Keyboard-PCBG.jpg" loading="eager"
+            decoding="sync" alt="" />
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: overflowing text content — JS fake-scrolls this before scale-out -->
+    <section class="section section-2" aria-labelledby="heading-section-2">
+      <div class="section-content">
+        <div class="section-inner">
+          <h2 id="heading-section-2">Overscroll</h2>
+          <p>
+            When a panel&apos;s content is taller than the viewport, GSAP
+            calculates the overflow and creates a &ldquo;fake scroll&rdquo; &mdash;
+            smoothly shifting the inner content upward before triggering the
+            scale-out animation. This preserves the reading flow naturally.
+          </p>
+          <p>
+            The <strong>fakeScrollRatio</strong> determines how much of the
+            scroll timeline is dedicated to revealing overflow content versus
+            animating the panel away. The higher the overflow, the longer the
+            fake-scroll phase before the exit animation begins.
+          </p>
+          <p>
+            A matching <code>marginBottom</code> is applied to each overflowing
+            panel to push the next section down by the same distance, keeping
+            the scroll timeline perfectly synchronized with the visual movement.
+            No jarring jumps &mdash; just smooth, intentional transitions.
+          </p>
+          <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Voluptatum ipsam facere maiores molestias illo
+            quos quas iste nostrum velit minus, ad earum esse dignissimos, labore quidem sunt inventore amet ipsa
+            dicta. Quam architecto nihil modi vitae aliquam, quasi iure recusandae, doloribus ullam, tempora facilis
+            mollitia natus aspernatur odit minus quaerat?</p>
+          <p>Lorem ipsum dolor, sit amet consectetur adipisicing elit. A, velit nam! Dignissimos tenetur eum dicta
+            numquam fugit cupiditate saepe adipisci, vel nemo assumenda ullam inventore repudiandae quisquam placeat
+            sunt pariatur deleniti ipsam iure nostrum non eligendi maiores sit eveniet. Aperiam, ab velit dolorum in
+            consectetur, nemo nobis eligendi vitae dolores beatae quam accusantium labore eius! Earum repellat
+            molestiae maxime vero alias, esse aspernatur enim sint vel explicabo accusantium autem, numquam
+            consectetur culpa similique magnam. Natus delectus officia labore deserunt quam fuga a velit quaerat
+            dolorum corporis. Odio ex laborum optio soluta repudiandae? Sequi blanditiis inventore, ducimus quasi aut
+            iste impedit.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-3" aria-labelledby="heading-section-3">
+      <div class="section-content">
+        <div class="section-inner">
+          <h2 id="heading-section-3">Scale Out</h2>
+          <img class="image" src="../assets/images/compressed/BlueStork-Mouse-Launch-Visual-Product-Rendering.jpg"
+            loading="lazy" decoding="async" alt="" />
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: last panel — JS skips this from the scale-out animation -->
+    <section class="section section-4" aria-labelledby="heading-section-4">
+      <div class="section-content">
+        <div class="section-inner">
+          <h2 id="heading-section-4">Final Slide</h2>
+          <img class="image" src="../assets/images/compressed/buiscuits-with-coffee-and-books-in-a-table.jpg"
+            loading="lazy" decoding="async" alt="" />
+        </div>
+      </div>
+    </section>
+
+  </div><!-- end slides-wrapper -->
+
+  <script src="../vendor/gsap.min.js"></script>
+  <script src="../vendor/scrolltrigger.min.js"></script>
+  <script src="../js/pinned-pannel-overscroll.js"></script>
+</body>
+
+</html>

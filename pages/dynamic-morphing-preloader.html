@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="X-UA-Compatible" content="ie=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dynamic Morphing Preloader | Creative Studio</title>
+  <meta name="description"
+    content="A GSAP-powered dynamic morphing preloader with brand logo, real resource tracking, and a FLIP hero reveal." />
+  <link rel="stylesheet" href="../css/dynamic-morphing-preloader.css" />
+</head>
+
+<body>
+
+  <!-- ═══════════════════════════════════════════════════════
+       PRELOADER LAYER
+       ═══════════════════════════════════════════════════════ -->
+
+  <!-- 
+    Morphing SVG overlay (Kini ang orange nga kurtina/wave).
+    Diri gitago ang duha ka path (`#gradient1` ug `#gradient2`) nga atong birahon pataas sa GSAP.
+  -->
+  <!-- Morphing SVG overlay (background gradient layers) -->
+  <svg class="shape-overlays" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+    <defs>
+      <!-- orange crush -->
+      <linearGradient id="gradient1" x1="0%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" stop-color="#0d0d0d" />
+        <stop offset="100%" stop-color="#262626" />
+      </linearGradient>
+      <!-- warm fade -->
+      <linearGradient id="gradient2" x1="0%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" stop-color="#404040" />
+        <stop offset="100%" stop-color="#595959" />
+      </linearGradient>
+    </defs>
+    <path class="shape-overlays__path" fill="url(#gradient2)"></path>
+    <path class="shape-overlays__path" fill="url(#gradient1)"></path>
+  </svg>
+
+  <!-- 
+    Logo inside preloader (Pinakataas nga layer).
+    Kini mismong logo ang mulupad padulong Navbar, aron dili siya matabunan sa orange curtain! 
+  -->
+  <!-- Logo inside preloader — becomes FLIP source -->
+  <div class="preloader-logo-wrap" id="preloader-logo-wrap" aria-hidden="true">
+    <img class="preloader-logo" id="preloader-logo" src="../assets/logo/logo.webp" alt="Brand logo" width="72"
+      height="72" fetchpriority="high" />
+  </div>
+
+  <!-- 
+    Circular Loading Progress.
+    Kini maoy mouna og higop paubos (implode) una mosunod ang logo.
+  -->
+  <!-- Circular Loading Progress -->
+  <div class="preloader-circle-wrap" id="preloader-counter" aria-live="polite" role="status" aria-label="Loading">
+    <svg class="preloader-circle" width="160" height="160" viewBox="0 0 160 160">
+      <circle class="circle-bg" cx="80" cy="80" r="76" />
+      <circle class="circle-progress" id="circle-progress" cx="80" cy="80" r="76" />
+    </svg>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════
+       HERO SECTION (hidden until preloader exits)
+       ═══════════════════════════════════════════════════════ -->
+  <!-- `inert` traps focus preventing users from tabbing into hidden links 
+       while preloader runs. JS will automatically remove this! -->
+  <main class="hero" id="hero" aria-label="Hero section" inert>
+
+    <!-- 
+      Navbar with logo (Destination).
+      Pag-abot sa naglupad nga preloader logo dinhi dapita, i-hide nato to, unya e-show nis `hero-logo`.
+    -->
+    <!-- Header with logo — FLIP destination -->
+    <header class="hero-nav" id="hero-nav">
+      <a href="../index.html" class="hero-logo-link" aria-label="Go to homepage">
+        <img class="hero-logo" id="hero-logo" src="../assets/logo/logo.webp" alt="Creative Studio logo" width="40"
+          height="40" />
+      </a>
+      <ul class="hero-nav__links" role="navigation" aria-label="Main menu">
+        <li><a href="#">Work</a></li>
+        <li><a href="#">About</a></li>
+        <li><a href="#">Contact</a></li>
+      </ul>
+      <a class="hero-nav__cta" href="#">Get in touch</a>
+    </header>
+
+    <!-- Hero content -->
+    <div class="hero-content">
+      <p class="hero-eyebrow">Creative Studio — Est. 2026</p>
+      <h1 class="hero-headline">
+        We craft<br />
+        <em>experiences</em><br />
+        that move.
+      </h1>
+      <p class="hero-sub">Branding, motion, and digital products that leave a mark.</p>
+      <div class="hero-actions">
+        <a class="btn btn--primary" href="#">See our work</a>
+        <a class="btn btn--ghost" href="#">Learn more</a>
+      </div>
+    </div>
+
+    <!-- Hero background image -->
+    <div class="hero-bg" aria-hidden="true">
+      <img class="hero-bg__img" src="../assets/images/clay-banks-zAvzWN6CE5w-unsplash.jpg" alt="" width="1920"
+        height="1280" fetchpriority="high" />
+    </div>
+
+    <!-- Scroll indicator -->
+    <div class="hero-scroll" aria-hidden="true">
+      <span class="hero-scroll__line"></span>
+      <span class="hero-scroll__label">scroll</span>
+    </div>
+
+  </main>
+
+  <!-- Scripts -->
+  <script src="../vendor/gsap.min.js"></script>
+  <script src="../js/dynamic-morphing-preloader.js" defer></script>
+</body>
+
+</html>

@@ -1,0 +1,104 @@
+/* ─── CSS Variables ───────────────────────────────────────────── */
+/* Scoped to the component wrapper to prevent global bleeding */
+.opposing-section {
+  --dark: #1a1a1a;
+  --light-bg: #f8f8f8;
+  --border-color: #e0e0e0;
+
+  /* Font and base styling moved from body to component */
+  font-family: "Inter", system-ui, sans-serif;
+  color: var(--dark);
+  background-color: #f0f0f0;
+  width: 100%;
+}
+
+/* ─── Scoped Reset ───────────────────────────────────────────── */
+/* Kina-kailangan para dili ma-add ang padding sa total height (100vh) */
+.opposing-section * {
+  box-sizing: border-box;
+}
+
+/* ─── Accessibility Utility ──────────────────────────────────── */
+/* Scoped visually-hidden */
+.opposing-section .visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ─── Scroll Panels Section ──────────────────────────────────── */
+.scroll-panels {
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+  display: flex;
+}
+
+/* ─── Panel Columns (left ug right) ─────────────────────────── */
+.scroll-panels__column {
+  width: 50%;
+  height: 500vh;
+  /* 5 panels × 100vh */
+  will-change: transform;
+}
+
+/* ─── Block (individual panel cell) ─────────────────────────── */
+.block {
+  width: 100%;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 3rem;
+  font-weight: 600;
+  color: var(--dark);
+}
+
+/* ─── Left Column Block Styles ───────────────────────────────── */
+.left-section .block {
+  padding: 2rem;
+  text-align: center;
+}
+
+.left-section .block:nth-child(odd) {
+  background-color: #f0f0f0;
+}
+
+.left-section .block:nth-child(even) {
+  background-color: #e8e8f8;
+}
+
+/* ─── Right Column Image Styles ──────────────────────────────── */
+.right-section .block img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* ─── Reduced Motion Fallback ────────────────────────────────── */
+/* When user prefers reduced motion, JS won't run. We make the container 
+   scrollable normally so content remains accessible. */
+@media (prefers-reduced-motion: reduce) {
+  .scroll-panels {
+    height: auto;
+    overflow: visible;
+  }
+
+  .scroll-panels__column {
+    height: auto;
+    will-change: auto;
+  }
+
+  .block {
+    height: auto;
+    min-height: 50vh;
+    /* Give images and text some breathing room */
+  }
+}

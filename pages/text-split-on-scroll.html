@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="X-UA-Compatible" content="ie=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Text Split On Scroll</title>
+  <link rel="stylesheet" href="../css/text-split-on-scroll.css" />
+</head>
+
+<body>
+
+  <section class="text-split-section" aria-label="Scroll-Driven Text Animations">
+
+    <!-- data-animation targets the animation type defined in JS -->
+    <div class="container" data-animation="slide-up">
+      <h3 class="split">
+        Slide Up &mdash; lines sweep in from below the mask,
+        crisp and driven entirely by your scroll position.
+        This is the classic reveal motion for hero text.
+      </h3>
+    </div>
+    <div class="container" data-animation="slide-down">
+      <h3 class="split">
+        Slide Down &mdash; lines drop in from above the mask.
+        Great as a contrast to slide-up when stacking
+        multiple text blocks on a single page layout.
+      </h3>
+    </div>
+    <div class="container" data-animation="skew">
+      <h3 class="split">
+        Skew &mdash; lines slide up while rotating on the X axis.
+        Adds a dynamic, editorial feel to your typography
+        that feels distinctly premium and modern.
+      </h3>
+    </div>
+    <div class="container" data-animation="fade">
+      <h3 class="split">
+        Fade &mdash; each line gently dissolves into view
+        with a subtle upward drift. Perfect for body copy
+        or supporting text that needs a softer entrance.
+      </h3>
+    </div>
+
+    <!-- Pin-Fall: text slides in from right, then chars scatter and fall -->
+    <div class="pin-fall-section">
+      <h3 class="pin-fall-text">In two days, you'll get tons of useful information and practical skills from
+        professional mentors about setting goals, developing imagination, forming your own point of view, and also
+        setting up a workflow.</h3>
+    </div>
+
+  </section>
+
+
+  <script src="../vendor/gsap.min.js"></script>
+  <script src="../vendor/scrolltrigger.min.js"></script>
+  <script src="../vendor/splittext.min.js"></script>
+  <script src="../js/text-split-on-scroll.js"></script>
+</body>
+
+</html>

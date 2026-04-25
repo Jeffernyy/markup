@@ -1,0 +1,166 @@
+/* ─── Image Sequence Section ─────────────────────────────────── */
+/* Scoped .visually-hidden — used by the internal hidden h2 heading */
+.image-sequence-section .visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Gi-pin sa ScrollTrigger habang nag-play ang image frames */
+.image-sequence-section {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  background: #000;
+  font-family:
+    system-ui,
+    -apple-system,
+    sans-serif;
+}
+
+/* ─── Canvas ─────────────────────────────────────────────────── */
+/* Scoped to #image-sequence — dili mag-affect sa other canvases on page */
+#image-sequence {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* ─── Overlay Wrapper ────────────────────────────────────────── */
+/* Nag-tagbo sa tibuok section, naka-ibabaw sa canvas */
+/* pointer-events: none = dili mo-block ang scroll events */
+.overlay-wrapper {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  pointer-events: none;
+}
+
+/* ─── Individual Overlays ────────────────────────────────────── */
+/* Hidden sa default — ang JS mag-toggle sa opacity base sa current frame */
+/* Ang CSS transition nag-fade in/out ang overlays (dili abrupt) */
+.overlay {
+  position: absolute;
+  bottom: 3.5rem;
+  left: 3.5rem;
+  color: #fff;
+  max-width: 420px;
+  text-align: left;
+  opacity: 0;
+  will-change: opacity;
+  transition: opacity 0.5s ease;
+}
+
+/* Feature 1 — naka-default sa bottom left */
+
+/* Feature 2 — naka-center sa bottom */
+.overlay:nth-child(2) {
+  left: 50%;
+  transform: translateX(-50%);
+  /* perfect centering pinaagi sa negative margin trick */
+  text-align: center;
+}
+
+/* Feature 3 — naka-bottom right */
+.overlay:nth-child(3) {
+  left: auto;
+  right: 3.5rem;
+  text-align: right;
+}
+
+/* ─── Overlay Typography ─────────────────────────────────────── */
+
+/* Label (Feature 01, 02, 03) — gamay ug muted */
+.overlay-label {
+  display: block;
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  /* wide tracking para sa subtle, premium look */
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.5);
+  margin-bottom: 0.6rem;
+}
+
+/* Main headline */
+.overlay-title {
+  font-size: clamp(1.6rem, 3vw, 3rem);
+  /* responsive — gamay sa mobile, dako sa desktop */
+  font-weight: 600;
+  line-height: 1.1;
+  margin: 0 0 0.75rem;
+  letter-spacing: -0.02em;
+  /* slightly tight para sa premium, editorial feel */
+}
+
+/* Body copy beneath headline */
+.overlay-sub {
+  font-size: 0.95rem;
+  line-height: 1.65;
+  color: rgba(255, 255, 255, 0.65);
+  /* muted para dili makompetensya ang headline */
+  margin: 0;
+}
+
+/* ─── Responsive: Tablet (≤768px) ───────────────────────────── */
+/* Ang feature 2 ug 3 kay mo-balik sa left-aligned para dili mag-overlap */
+@media (max-width: 768px) {
+  .overlay {
+    bottom: 2rem;
+    left: 1.5rem;
+    max-width: calc(100vw - 3rem);
+  }
+
+  .overlay:nth-child(2) {
+    left: 1.5rem;
+    transform: none;
+    /* tanggalon ang translateX para ayohon ang alignment */
+    text-align: left;
+  }
+
+  .overlay:nth-child(3) {
+    right: 1.5rem;
+    max-width: calc(50vw - 2rem);
+    text-align: right;
+  }
+}
+
+/* ─── Responsive: Mobile (≤480px) ───────────────────────────── */
+/* Tanan overlays mo-stack sa bottom left para sa simple, readable layout */
+@media (max-width: 480px) {
+  .overlay,
+  .overlay:nth-child(2),
+  .overlay:nth-child(3) {
+    bottom: 1.5rem;
+    left: 1rem;
+    right: 1rem;
+    max-width: 100%;
+    text-align: left;
+    transform: none;
+  }
+
+  .overlay-title {
+    font-size: clamp(1.2rem, 6vw, 1.8rem);
+  }
+
+  .overlay-sub {
+    font-size: 0.85rem;
+  }
+}
+
+/* ─── Reduced Motion ──────────────────────────────────────────── */
+/* Disable overlay fade transitions — JS already skips animation setup */
+@media (prefers-reduced-motion: reduce) {
+  .overlay {
+    transition: none;
+    will-change: auto;
+  }
+}

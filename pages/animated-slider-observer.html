@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="X-UA-Compatible" content="ie=edge" />
+  <meta http-equiv="Content-Type" content="text/html;charset=UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Animated Slider Observer</title>
+  <meta name="description"
+    content="A GSAP Observer-powered animated slider demo — a vertical wipe slider and a horizontal wipe slider, driven by wheel, touch, drag, and keyboard input with per-character SplitText animations." />
+  <link rel="stylesheet" href="../css/animated-slider-observer.css" />
+</head>
+
+<body>
+  <main>
+
+    <!--
+      Visually hidden h1 = page-level title para sa SEO.
+      Sa Elementor context, ang page na ang nag-provide sa h1 —
+      kini nga widget mag-sugod sa h2 level lang.
+    -->
+    <h1 class="visually-hidden">Animated Slider Observer</h1>
+
+    <!-- ─── Vertical Slider ─────────────────────────────────────── -->
+    <!--
+      Gi-control sa GSAP Observer (wheel, touch, drag, keyboard).
+      IMPORTANTE: DILI usbon ang <div> ngadto sa <section> dinhi!
+        → Ang CSS naay unscoped `section { position: absolute; visibility: hidden; }`
+        → Kung kini mahimong <section>, ang layout mag-break
+      SOLUTION: role="region" + aria-label = semantically equivalent sa <section>
+        → Screen readers mag-treat kini bilang usa ka landmark region
+        → Walay CSS side effects
+      Keyboard: Arrow Up/Down, Page Up/Down = nag-navigate sa slides (gi-handle sa JS).
+    -->
+    <div id="slider-container" role="region" aria-label="Vertical Slider">
+      <!--
+        Matag <section> naay <h2 class="section-heading"> nga mao ang section identifier.
+        GSAP ang nagdumala sa visibility (autoAlpha) — screen readers mag-skip sa hidden slides.
+        AYAW usbon ang class names (.first/.second/etc, .outer, .inner, .bg) — gi-target sa JS.
+      -->
+      <section class="first">
+        <div class="outer">
+          <div class="inner">
+            <div class="bg">
+              <h2 class="section-heading">Scroll down</h2>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="second">
+        <div class="outer">
+          <div class="inner">
+            <div class="bg">
+              <h2 class="section-heading">Animated with GSAP</h2>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="third">
+        <div class="outer">
+          <div class="inner">
+            <div class="bg">
+              <h2 class="section-heading">GreenSock</h2>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="fourth">
+        <div class="outer">
+          <div class="inner">
+            <div class="bg">
+              <h2 class="section-heading">Animation platform</h2>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="fifth">
+        <div class="outer">
+          <div class="inner">
+            <div class="bg">
+              <h2 class="section-heading">Keep scrolling</h2>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div><!-- end #slider-container -->
+
+    <!-- ─── Horizontal Slider ───────────────────────────────────── -->
+    <!--
+      Susama sa vertical pero ang wipe kay X-axis (left/right).
+      Gi-trigger sa GSAP Observer (wheel, touch, drag, keyboard).
+      role="region" + aria-label = landmark identification para sa screen readers.
+      AYAW usbon sa <section> — same CSS reason sa vertical slider sa taas.
+      Keyboard: Arrow Right/Down = next, Arrow Left/Up = prev (gi-handle sa JS).
+    -->
+    <div id="h-slider-container" role="region" aria-label="Horizontal Slider">
+      <!--
+        .h-slide class = gi-target sa JS pinaagi sa ".h-slide" selector.
+        AYAW tanggalon ang .h-slide class sa matag section.
+        AYAW pud usbon ang .h-outer, .h-inner, .h-bg classes — gi-target sa JS.
+      -->
+      <section class="h-slide h-first">
+        <div class="h-outer">
+          <div class="h-inner">
+            <div class="h-bg">
+              <h2 class="h-section-heading">Scroll down</h2>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="h-slide h-second">
+        <div class="h-outer">
+          <div class="h-inner">
+            <div class="h-bg">
+              <h2 class="h-section-heading">Animated with GSAP</h2>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="h-slide h-third">
+        <div class="h-outer">
+          <div class="h-inner">
+            <div class="h-bg">
+              <h2 class="h-section-heading">GreenSock</h2>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="h-slide h-fourth">
+        <div class="h-outer">
+          <div class="h-inner">
+            <div class="h-bg">
+              <h2 class="h-section-heading">Animation platform</h2>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="h-slide h-fifth">
+        <div class="h-outer">
+          <div class="h-inner">
+            <div class="h-bg">
+              <h2 class="h-section-heading">Keep scrolling</h2>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div><!-- end #h-slider-container -->
+
+  </main>
+
+  <script src="../vendor/gsap.min.js"></script>
+  <script src="../vendor/observer.min.js"></script>
+  <script src="../vendor/splittext.min.js"></script>
+  <script src="../js/animated-slider-observer.js"></script>
+</body>
+
+</html>

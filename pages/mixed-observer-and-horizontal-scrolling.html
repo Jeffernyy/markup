@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="X-UA-Compatible" content="ie=edge" />
+  <meta http-equiv="Content-Type" content="text/html;charset=UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mixed Observer and Horizontal Scrolling</title>
+  <meta name="description"
+    content="A GSAP demo combining ScrollTrigger.observe() for vertical swipe panels and a pinned horizontal scroll gallery — two powerful techniques in one page." />
+  <link rel="stylesheet" href="../css/mixed-observer-and-horizontal-scrolling.css" />
+</head>
+
+<body>
+
+  <!--
+    <main> = primary landmark para sa screen reader navigation.
+    CSS: `main { display: contents; }` = layout-transparent —
+    ang mga child elements mag-behave nga daw direkta sila sa <body>.
+    Ikaw makaka-jump diri gamit ang screen reader keyboard shortcut (e.g., "M" sa NVDA/VoiceOver).
+    Ang mga scripts naa sa gawas sa <main> para dili ma-include sa main landmark scope.
+  -->
+  <main>
+
+    <!-- ─── Intro / Description Section ─────────────────────────── -->
+    <!--
+      <section> (gikausab gikan sa <div class="description panel">) —
+      SAFE ang pagkausab:
+        → CSS `.description { ... }` ug `.description h1 { ... }` kay class-based selectors
+        → JS wala nag-target sa .description element
+      aria-labelledby = nag-associate sa section sa <h1> sa sulod.
+      Screen reader mag-announce: "Section: Mixed Observer & Horizontal Scrolling"
+      .panel class gipabilin — dili gigamit sa CSS/JS pero pwede sa future patterns.
+    -->
+    <section class="description panel" aria-labelledby="page-heading">
+      <div class="description__inner">
+        <p class="description__label">GSAP ScrollTrigger</p>
+        <!--
+          h1 naay id para sa aria-labelledby sa <section> sa taas.
+          Kini ang page-level heading — visible ug dako.
+        -->
+        <h1 id="page-heading">Mixed Observer &amp;<br />Horizontal Scrolling</h1>
+        <p class="description__sub">
+          Vertical swipe panels powered by <code>ScrollTrigger.observe()</code>,<br />
+          followed by a pinned horizontal scroll gallery.
+        </p>
+        <!-- Decorative scroll indicator — gitago sa screen readers -->
+        <div class="scroll-down" aria-hidden="true">
+          <div class="arrow"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── Swipe Section (ScrollTrigger.observe) ────────────────── -->
+    <!--
+      <section> (gikausab gikan sa <div class="swipe-section">) —
+      SAFE ang pagkausab:
+        → CSS `.swipe-section .panel { ... }` kay class-scoped (dili bare `section { ... }`)
+        → JS nag-target: `.swipe-section .panel` ug `.swipe-section` pinaagi sa class selectors
+      aria-labelledby = nag-associate sa section sa visually-hidden h2.
+      Screen reader mag-announce: "Section: Vertical Swipe Panels"
+      AYAW usbon ang .swipe-section class — gi-target sa JS:
+        gsap.utils.toArray(".swipe-section .panel") ug
+        ScrollTrigger.create({ trigger: ".swipe-section" })
+    -->
+    <section class="swipe-section" aria-labelledby="swipe-section-heading">
+
+      <!--
+        Visually-hidden h2 = accessible name sa kini nga section.
+        Dili visible pero mabasa sa screen readers ug indexable sa search crawlers.
+        position: absolute (via .visually-hidden) = gikuha gikan sa normal flow —
+        dili ma-affect ang .swipe-section .panel { position: absolute } layout.
+      -->
+      <h2 id="swipe-section-heading" class="visually-hidden">Vertical Swipe Panels</h2>
+
+      <!--
+        Matag inner panel kay <section> na mismo ug may <h2> heading.
+        GSAP nag-control sa z-index ug yPercent para sa swipe transitions.
+        The CSS `.swipe-section .panel { position: absolute; }` nagtarget sa .panel class,
+        dili sa <section> tag — safe ang structure.
+        AYAW usbon ang class names (.panel .red/.purple/.blue/.orange) — gi-target sa CSS.
+      -->
+      <section class="panel red">
+        <div class="panel__content">
+          <p class="panel__label">01 &mdash; Observer</p>
+          <h2 class="panel__title">ScrollTrigger<br />.observe()</h2>
+          <p class="panel__body">
+            Intercepts wheel and touch events to control swipe panels
+            without triggering native scroll behavior.
+          </p>
+        </div>
+      </section>
+      <section class="panel purple">
+        <div class="panel__content">
+          <p class="panel__label">02 &mdash; Swipe</p>
+          <h2 class="panel__title">Panel by<br />Panel</h2>
+          <p class="panel__body">
+            Each swipe gesture slides the current panel out and reveals
+            the next one with a fluid GSAP animation.
+          </p>
+        </div>
+      </section>
+      <section class="panel blue">
+        <div class="panel__content">
+          <p class="panel__label">03 &mdash; Intent</p>
+          <h2 class="panel__title">Scroll Intent<br />Detection</h2>
+          <p class="panel__body">
+            The <code>tolerance</code> setting filters accidental micro-scrolls,
+            ensuring only intentional gestures advance the panels.
+          </p>
+        </div>
+      </section>
+      <section class="panel orange">
+        <div class="panel__content">
+          <p class="panel__label">04 &mdash; Transition</p>
+          <h2 class="panel__title">Keep<br />Scrolling ↓</h2>
+          <p class="panel__body">
+            After the last swipe panel, native scroll resumes and the
+            horizontal gallery section begins below.
+          </p>
+        </div>
+      </section>
+
+    </section><!-- end .swipe-section -->
+
+    <!-- ─── Horizontal Scroll Section ─────────────────────────────── -->
+    <!--
+      <section> (gikausab gikan sa <div class="container horizontal">) —
+      SAFE ang pagkausab:
+        → CSS `.container { width: 400%; ... }` ug `.horizontal.container .panel { ... }`
+          kay class-scoped (dili bare `section { ... }`)
+        → JS nag-target: `.horizontal .panel` ug `.horizontal`  pinaagi sa class selectors
+      aria-labelledby = nag-associate sa section sa visually-hidden h2.
+      Screen reader mag-announce: "Section: Horizontal Scroll Gallery"
+      AYAW usbon ang .container ug .horizontal classes — gi-target sa JS:
+        gsap.utils.toArray(".horizontal .panel") ug
+        scrollTrigger: { trigger: ".horizontal" }
+    -->
+    <section class="container horizontal" aria-labelledby="horiz-section-heading">
+
+      <!--
+        Visually-hidden h2 = accessible name sa kini nga section.
+        `position: absolute` (via .visually-hidden) = gikuha gikan sa flex flow —
+        dili ma-affect ang `.container { display: flex; flex-wrap: nowrap; }` layout.
+      -->
+      <h2 id="horiz-section-heading" class="visually-hidden">Horizontal Scroll Gallery</h2>
+
+      <!--
+        Matag inner panel kay <section> na mismo + may h2 heading.
+        CSS `.horizontal.container .panel { width: 100vw; height: 100vh; }` nagtarget
+        sa .container.horizontal .panel class combo — safe ang structure.
+        GSAP nag-animate sa xPercent sa tanan nga panels para sa horizontal scroll.
+        AYAW usbon ang class names (.panel .red/.orange/.purple/.green) — gi-target sa CSS.
+      -->
+      <section class="panel red">
+        <div class="panel__content">
+          <p class="panel__label">01</p>
+          <h2 class="panel__title">Horizontal<br />Scrolling</h2>
+          <p class="panel__body">
+            Vertical scroll converts to horizontal movement using
+            ScrollTrigger with scrub.
+          </p>
+        </div>
+      </section>
+      <section class="panel orange">
+        <div class="panel__content">
+          <p class="panel__label">02</p>
+          <h2 class="panel__title">Pinned<br />Section</h2>
+          <p class="panel__body">
+            The container pins to the viewport while panels slide
+            through horizontally.
+          </p>
+        </div>
+      </section>
+      <section class="panel purple">
+        <div class="panel__content">
+          <p class="panel__label">03</p>
+          <h2 class="panel__title">Scrubbed<br />Motion</h2>
+          <p class="panel__body">
+            The <code>scrub</code> setting ties animation progress directly
+            to scroll position for precise control.
+          </p>
+        </div>
+      </section>
+      <section class="panel green">
+        <div class="panel__content">
+          <p class="panel__label">04</p>
+          <h2 class="panel__title">ScrollTrigger<br />Magic</h2>
+          <p class="panel__body">
+            Mix and match GSAP techniques to create rich,
+            layered scroll experiences.
+          </p>
+        </div>
+      </section>
+
+    </section><!-- end .container.horizontal -->
+
+  </main>
+
+  <script src="../vendor/gsap.min.js"></script>
+  <script src="../vendor/scrolltrigger.min.js"></script>
+  <script src="../js/mixed-observer-and-horizontal-scrolling.js"></script>
+</body>
+
+</html>

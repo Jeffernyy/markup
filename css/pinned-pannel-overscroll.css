@@ -1,0 +1,123 @@
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* ─── Slides Wrapper ─────────────────────────────────────────── */
+/* Root of the component — CSS vars scoped here, not :root       */
+/* html background-color moves here to prevent white flash       */
+/* when panels scale out (scale: 0.9 reveals the area behind)    */
+.slides-wrapper {
+  --color-grey: #e0e0e0;
+  --color-scroll-pink-lt: #fadadd;
+  --color-text-purple: #c9b8e8;
+  --light: #f4f1ec;
+  /* --dark: #1c1c1e; */
+
+  /* background-color: var(--dark); */
+  font-family: "Inter", system-ui, sans-serif;
+  overflow-x: hidden;
+}
+
+/* ─── Section (matag panel) ──────────────────────────────────── */
+/* Matag section kay fullscreen panel nga mag-pin ug mag-scale out pag ma-scroll past */
+.section {
+  width: 100%;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  font-weight: 600;
+  font-size: 1.5em;
+  text-align: center;
+  position: relative;
+  background: var(--color-grey);
+  overflow: hidden;
+  border-radius: 10px;
+  will-change: transform, opacity;
+}
+
+/* ─── Section Heading ────────────────────────────────────────── */
+.section h2 {
+  font-size: max(4rem, min(12vw + 1rem, 16rem));
+  font-weight: 600;
+  margin: 0 auto;
+}
+
+/* ─── Section Content Wrapper ────────────────────────────────── */
+.section-content {
+  width: 100%;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+}
+
+/* ─── Section Inner ──────────────────────────────────────────── */
+/* Gi-target sa JS para sa fake-scroll animation (yPercent) */
+.section-inner {
+  height: 100%;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* ─── Per-Section Background Colors ─────────────────────────── */
+.section-1 {
+  background: var(--light);
+  color: var(--dark);
+}
+
+.section-2 {
+  background: var(--color-scroll-pink-lt);
+  color: var(--dark);
+}
+
+/* Section 2 naay overflowing text — ang inner kay auto height ug may padding sa ubos */
+.section-2 .section-inner {
+  height: auto;
+  padding-bottom: 20vh;
+}
+
+.section-3 {
+  background: var(--color-grey);
+  color: var(--dark);
+}
+
+.section-4 {
+  background: var(--color-text-purple);
+  color: var(--dark);
+}
+
+/* ─── Content: Paragraphs ────────────────────────────────────── */
+/* Scoped to .section para dili mag-bleed sa other page paragraphs */
+.section p {
+  max-width: 40ch;
+  padding: 2rem;
+}
+
+/* ─── Content: Section Images ────────────────────────────────── */
+.section .image {
+  width: 50%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  margin-top: 2.5rem;
+}
+
+/* Scoped to .section para dili mag-bleed sa other page images */
+.section img {
+  border-radius: 8px;
+  display: block;
+}
+
+/* ─── Reduced Motion ──────────────────────────────────────────── */
+/* Disable scale/fade animations — show panels statically instead */
+@media (prefers-reduced-motion: reduce) {
+  .section {
+    will-change: auto;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}

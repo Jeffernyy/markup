@@ -1,0 +1,28 @@
+body {
+  margin: 0;
+}
+
+.list {
+  width: 100%;
+  min-height: 100vh;
+  padding: 50vh 0;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+
+  background-color: #333333;
+
+  .item {
+    font-size: 50px;
+    opacity: 0.2;
+    padding: 20px 0;
+    color: white;
+
+    a {
+      color: white;
+      text-decoration: none;
+    }
+  }
+}

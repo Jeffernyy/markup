@@ -1,0 +1,217 @@
+/* ─── Global Reset ───────────────────────────────────────────── */
+/* I-standardize ang box model ug tanggalon ang default spacing */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* ─── Accessibility Utility ──────────────────────────────────── */
+/* Gitago sa mata pero mabasa sa screen readers ug search crawlers */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ─── Base: Body ─────────────────────────────────────────────── */
+/* overflow-x: hidden = para walay horizontal scrollbar (gibuhat sa ScrollSmoother ang scroll) */
+body {
+  overflow-x: hidden;
+  background-color: #0f0f0f;
+  /* hapit itom — dark canvas para sa gallery images */
+  font-family: "Inter", system-ui, sans-serif;
+  color: #fff;
+}
+
+/* ─── ScrollSmoother Structure ───────────────────────────────── */
+/* #smooth-wrapper: ang viewport-sized container nga nagpugngan sa visible area */
+/* #smooth-content: ang inner scrollable content nga gi-transform sa ScrollSmoother */
+/* Kini nga duha ka elements gikinahanglan ni ScrollSmoother para sa smooth scroll effect */
+#smooth-wrapper {
+  overflow: hidden;
+  position: fixed;
+  height: 100%;
+  width: 100%;
+  top: 0;
+  left: 0;
+}
+
+/* ─── Portfolio Section ──────────────────────────────────────── */
+/* position: relative = gikinahanglan para sa ScrollTrigger pin calculations */
+/* overflow: hidden = nagtago sa content nga nag-animate pa sa gawas sa bounds */
+/* Gi-scope sa #portfolio lang — dili sa intro/outro para dili ma-clip ang content nila */
+#portfolio {
+  position: relative;
+  overflow: hidden;
+}
+
+/* ─── Container Fluid ────────────────────────────────────────── */
+/* Full-width container nga walay horizontal padding — para ma-edge-to-edge ang gallery */
+.container-fluid {
+  width: 100%;
+  padding-right: 0;
+  padding-left: 0;
+  margin-right: auto;
+  margin-left: auto;
+}
+
+/* ─── Horizontal Gallery Wrapper ─────────────────────────────── */
+/* Mao ang ScrollTrigger trigger ug pin target */
+/* Gi-pin sa viewport pag ma-reach ang center sa screen */
+/* display: flex + flex-wrap: nowrap = ang strip mag-layout og single horizontal row */
+.horiz-gallery-wrapper {
+  display: flex;
+  flex-wrap: nowrap;
+  position: relative;
+}
+
+/* ─── Horizontal Gallery Strip ───────────────────────────────── */
+/* Mao ang gi-animate sa GSAP (x: 0 → negative) para sa horizontal scroll effect */
+/* will-change: transform = naghisgot sa browser nga kini ang mag-animate para ma-GPU-accelerate */
+/* (will-change gibutang sa strip lang — ang wrapper dili mo-animate mao dili niya kikinahanglan) */
+.horiz-gallery-strip {
+  display: flex;
+  flex-wrap: nowrap;
+  position: relative;
+  will-change: transform;
+}
+
+/* ─── Project Wrap (matag image cell) ────────────────────────── */
+/* box-sizing: content-box (intentional override) — ang 33vw = image area LANG */
+/* Ang 2rem padding DUGANG pa sa 33vw (dili gilakip) */
+/* Mao ang image area = exactly 33vw, ug ang gap sa pagitan = mao ang padding */
+.project-wrap {
+  width: 33vw;
+  padding: 1rem;
+  box-sizing: content-box;
+  /* intentional — ang padding kay extra, dili part sa 33vw */
+}
+
+/* ─── Gallery Images ─────────────────────────────────────────── */
+/* aspect-ratio: 1/1 = perfect square bisan unsa pa ang screen width */
+/* object-fit: cover = mag-fill ang image sa tibuok cell, dili mag-distort */
+.project-wrap img {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  display: block;
+  /* tanggalon ang default inline gap sa ubos sa image */
+  border-radius: 6px;
+  /* subtle rounded corners para sa premium gallery look */
+}
+
+/* ─── Panel Section (Intro & Outro) ────────────────────────── */
+/* Fullscreen sections sa taas ug ubos sa gallery */
+/* Ang ScrollSmoother nag-apply og smooth scrolling sa kanila automatically */
+.panel-section {
+  width: 100%;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+/* Inner wrapper: centers the text content with max-width */
+.panel-section__inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 2rem;
+  gap: 1.25rem;
+  max-width: 800px;
+}
+
+/* Label: gamay nga uppercase eyebrow text sa ibabaw sa title */
+.panel-section__label {
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  /* wide tracking para sa editorial look */
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.4);
+}
+
+/* Title: dako nga heading sa matag section */
+.panel-section__title {
+  font-size: clamp(2.5rem, 7vw, 6rem);
+  /* responsive — gamay sa mobile, dako sa desktop */
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  /* tight tracking para sa modern display look */
+  color: #fff;
+}
+
+/* Subtitle: gamay nga text sa ubos (para sa outro section) */
+.panel-section__sub {
+  font-size: 1rem;
+  color: rgba(255, 255, 255, 0.45);
+  margin-top: 0.5rem;
+}
+
+/* ─── Intro-specific: subtle top border para sa visual separation sa gallery ── */
+#intro {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+/* ─── Outro-specific: subtle top border para sa visual separation sa gallery ── */
+#outro {
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+/* ─── Scroll Hint (sa Intro section) ────────────────────────── */
+/* Decorative scroll indicator — aria-hidden="true" sa HTML (purely visual) */
+.scroll-hint {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6rem;
+  margin-top: 1.5rem;
+}
+
+.scroll-hint__text {
+  font-size: 0.65rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.3);
+}
+
+/* Nagbuhat og animated vertical line nga nag-suggest sa downward scroll */
+.scroll-hint__line {
+  width: 1px;
+  height: 48px;
+  background: linear-gradient(to bottom,
+      rgba(255, 255, 255, 0.5),
+      transparent);
+  animation: scroll-line 1.6s ease-in-out infinite;
+  transform-origin: top;
+}
+
+@keyframes scroll-line {
+  0% {
+    transform: scaleY(0);
+    opacity: 1;
+  }
+
+  60% {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+
+  100% {
+    transform: scaleY(1);
+    opacity: 0;
+  }
+}

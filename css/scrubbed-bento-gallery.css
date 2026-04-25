@@ -1,0 +1,114 @@
+/* ─── Bento Section ──────────────────────────────────────────── */
+/* Full-width section container — mao ni ang widget root sa Elementor context */
+.bento-section {
+  width: 100%;
+  height: 100vh;
+}
+
+/* ─── Gallery Wrap ──────────────────────────────────────────── */
+/* Pinned container by ScrollTrigger — overflow:hidden clips items outside viewport */
+.gallery-wrap {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+/* ─── Gallery Base ─────────────────────────────────────────────── */
+.gallery {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+/* ─── Gallery Item ─────────────────────────────────────────────── */
+/* Matag cell sa bento grid — ang image mo-cover sa tibuok cell area */
+.gallery__item {
+  position: relative;
+  will-change: transform;
+}
+
+/* Flattened from nested CSS — safe across all browsers */
+.gallery__item img {
+  object-fit: cover;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* ─── Bento Layout (initial compact state) ───────────────────── */
+/* Ang starting layout — gamay nga grid nga naka-center sa viewport */
+/* Gikan dinhi ang Flip mag-animate PADULONG sa final layout */
+.gallery--bento {
+  display: grid;
+  gap: 1vh;
+  grid-template-columns: repeat(3, 32.5vw);
+  grid-template-rows: repeat(4, 23vh);
+  justify-content: center;
+  align-content: center;
+}
+
+/* ─── Final Layout (expanded full-screen state) ──────────────── */
+/* Ang final state nga gi-capture sa Flip.getState() para sa scroll animation */
+/* Ang GSAP Flip mag-animate gikan sa bento ngadto sa kini nga full-screen layout */
+.gallery--final.gallery--bento {
+  grid-template-columns: repeat(3, 100vw);
+  grid-template-rows: repeat(4, 49.5vh);
+}
+
+/* ─── Bento Grid Areas (8 items) ─────────────────────────────── */
+/* Ang matag item kay gi-assign og espesipikong posisyon sa grid */
+/* grid-area: row-start / col-start / row-end / col-end */
+.gallery--bento .gallery__item:nth-child(1) {
+  grid-area: 1 / 1 / 3 / 2;
+  /* tall item — nagsakop sa 2 rows, column 1 */
+}
+
+.gallery--bento .gallery__item:nth-child(2) {
+  grid-area: 1 / 2 / 2 / 3;
+  /* normal item — column 2, row 1 */
+}
+
+.gallery--bento .gallery__item:nth-child(3) {
+  grid-area: 2 / 2 / 4 / 3;
+  /* tall item — nagsakop sa 2 rows, column 2 */
+}
+
+.gallery--bento .gallery__item:nth-child(4) {
+  grid-area: 1 / 3 / 3 / 3;
+  /* tall item — column 3 (note: end col kay 3, not 4 — typo? but functional) */
+}
+
+.gallery--bento .gallery__item:nth-child(5) {
+  grid-area: 3 / 1 / 3 / 2;
+  /* single row sa column 1 (row 3) */
+}
+
+.gallery--bento .gallery__item:nth-child(6) {
+  grid-area: 3 / 3 / 5 / 4;
+  /* tall item — nagsakop sa rows 3-4, column 3 */
+}
+
+.gallery--bento .gallery__item:nth-child(7) {
+  grid-area: 4 / 1 / 5 / 2;
+  /* last row, column 1 */
+}
+
+.gallery--bento .gallery__item:nth-child(8) {
+  grid-area: 4 / 2 / 5 / 3;
+  /* last row, column 2 */
+}
+
+/* ─── Reduced Motion ──────────────────────────────────────────── */
+/* For users with vestibular disorders or motion sensitivity:      */
+/* show the gallery in its final expanded state — no animation     */
+@media (prefers-reduced-motion: reduce) {
+  .gallery--bento {
+    grid-template-columns: repeat(3, 100vw);
+    grid-template-rows: repeat(4, 49.5vh);
+  }
+
+  .gallery__item {
+    will-change: auto;
+  }
+}
